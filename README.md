@@ -23,6 +23,7 @@ A dark-mode screenshot and additional Linux visual checks are still pending.
 - Restrained **#FF3B30** red for headings H1–H4, links, syntax, and selected navigation entries.
 - Gentle metadata panel, striped tables, Markdown lists, callouts, and code highlighting.
 - Dark-mode color variables with the same restrained visual language.
+- Readable native tooltip bubbles in light and dark modes, with paired text/surface colors.
 - Orange **#FF9500** wavy misspelling marks, when Obsidian/Electron's spellchecker supports them.
 
 The theme changes appearance only; it does not alter your notes or plugin settings.
@@ -74,6 +75,8 @@ See [INSTALL_LINUX.md](INSTALL_LINUX.md) for full instructions, including a cust
 | Accent | `#FF3B30` |
 | Selection fill | `#FFE9E8` |
 | Misspelling underline | `#FF9500` |
+| Tooltip (light) | `#F2F2F4` surface; `#333338` text |
+| Tooltip (dark) | `#36393C` surface; `#F4F4F6` text |
 
 ## Originality, inspiration and license
 
@@ -85,4 +88,4 @@ Cupertino Soft is licensed under [MIT](LICENSE). Maintained by [vict0rg](https:/
 
 ## Community directory
 
-The [0.4.1 release](https://github.com/vict0rg/cupertino-soft/releases/tag/0.4.1) provides `theme.css` and `manifest.json` for manual installation and the official directory submission. Listing inside Obsidian requires review and approval; track status in [SUBMISSION.md](SUBMISSION.md).
+The [0.4.2 release](https://github.com/vict0rg/cupertino-soft/releases/tag/0.4.2) provides `theme.css` and `manifest.json` for manual installation and the official directory submission. Listing inside Obsidian requires review and approval; track status in [SUBMISSION.md](SUBMISSION.md).

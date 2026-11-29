@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 const css = fs.readFileSync("theme.css","utf8");
 const manifest = JSON.parse(fs.readFileSync("manifest.json","utf8"));
 assert.equal(manifest.name,"Cupertino Soft");
-assert.equal(manifest.version,"0.4.1");
+assert.equal(manifest.version,"0.4.2");
 assert.ok(css.length > 7000 && css.length < 45000, "Theme must remain lean and layout-safe");
 for (const required of [
   "#FAFAFA","#EBEBED","#F2F2F4","#333338","#FF3B30","#FFE9E8",
   "titlebar-button.mod-close:hover","tbody tr:nth-child(even)",
-  "markdown-source-view.mod-cm6","CUPERTINO SOFT THEME v0.4.1"
+  "markdown-source-view.mod-cm6","CUPERTINO SOFT THEME v0.4.2"
 ]) assert.ok(css.includes(required), required);
 
 // Prevent the upstream visibility regressions from being reintroduced.
@@ -26,6 +26,10 @@ for (const prohibited of [
 assert.match(css, /\.metadata-container/);
 assert.match(css, /--soft-selection:\s*#FFE9E8/);
 assert.match(css, /--text-normal:\s*#333338/);
+assert.match(css, /--soft-tooltip-bg:\s*#F2F2F4/);
+assert.match(css, /--soft-tooltip-bg:\s*#36393C/);
+assert.match(css, /\.tooltip \.tooltip-inner/);
+assert.match(css, /--nav-item-color:\s*#505058/);
 assert.match(css, /\.metadata-container \.metadata-property-key/);
 const spellingRule = css.match(/\.theme-light ::spelling-error,\s*\.theme-dark ::spelling-error\s*\{([^}]*)\}/);
 assert.ok(spellingRule,"Native spelling-error rule must be present in both modes");
@@ -50,4 +54,4 @@ assert.doesNotMatch(css, /@import\s+(?:url\()?\s*["\x27]?https?:/i, "Theme must 
 assert.doesNotMatch(css, /url\(\s*["\x27]?https?:/i, "Theme must not load network assets");
 assert.equal(depth,0);
 assert.ok(!comment && !quote);
-console.log("Cupertino Soft v0.4.1: palette and explicit spellcheck decoration validated; app chrome remains native.");
+console.log("Cupertino Soft v0.4.2: palette and explicit spellcheck decoration validated; app chrome remains native.");
